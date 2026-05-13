@@ -1,0 +1,595 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RTL support — auto-applied when <html dir="rtl"> via I18nProvider */
+html[dir="rtl"] body {
+    font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[dir="rtl"] .ltr-only {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+}
+/* Equation / formula / unit blocks always read LTR even in RTL UI */
+html[dir="rtl"] .font-mono,
+html[dir="rtl"] code,
+html[dir="rtl"] [data-keep-ltr="true"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+/* Better Indic-script line height for hi/bn/ur */
+html[lang="hi"] body, html[lang="bn"] body, html[lang="ur"] body, html[lang="th"] body {
+    line-height: 1.65;
+}
+
+body {
+    margin: 0;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Roboto", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+}
+
+code,
+.font-mono {
+    font-family: "IBM Plex Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+.font-display {
+    font-family: "Chivo", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+@layer base {
+    :root {
+        /* Light theme — Slate-50 / White surfaces / Amber accent */
+        --background: 210 40% 98%; /* slate-50 */
+        --foreground: 222 47% 11%; /* slate-900 */
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 38 92% 50%; /* amber-500 */
+        --primary-foreground: 222 47% 11%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%; /* slate-500/600 */
+        --accent: 38 92% 50%;
+        --accent-foreground: 222 47% 11%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 32% 91%; /* slate-200 */
+        --input: 214 32% 91%;
+        --ring: 38 92% 50%;
+        --radius: 0.25rem;
+    }
+    .dark {
+        --background: 222 47% 4%; /* slate-950 */
+        --foreground: 210 40% 98%;
+        --card: 222 47% 9%; /* slate-900 */
+        --card-foreground: 210 40% 98%;
+        --popover: 222 47% 9%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 38 92% 50%;
+        --primary-foreground: 222 47% 11%;
+        --secondary: 217 33% 17%; /* slate-800 */
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217 33% 17%;
+        --muted-foreground: 215 20% 65%; /* slate-400 */
+        --accent: 38 92% 50%;
+        --accent-foreground: 222 47% 11%;
+        --destructive: 0 63% 31%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 217 33% 17%;
+        --input: 217 33% 17%;
+        --ring: 38 92% 50%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        transition: background-color 200ms ease, color 200ms ease;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: "Chivo", sans-serif;
+        letter-spacing: -0.02em;
+    }
+    /* Selection */
+    ::selection {
+        background: #f59e0b;
+        color: #0f172a;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
+
+/* Custom utilities for the industrial / blueprint aesthetic */
+@layer utilities {
+    .blueprint-grid {
+        background-image:
+            linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+            linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+    .ticker-mask {
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        );
+    }
+    .result-flash {
+        animation: result-flash 600ms ease-out;
+    }
+    @keyframes result-flash {
+        0% {
+            background-color: rgba(245, 158, 11, 0.25);
+        }
+        100% {
+            background-color: transparent;
+        }
+    }
+    .hover-lift {
+        transition: transform 150ms ease-out, border-color 150ms ease-out,
+            background-color 150ms ease-out;
+    }
+    .hover-lift:hover {
+        transform: translateY(-2px);
+    }
+    /* Scrollbar */
+    .thin-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+        background: hsl(var(--border));
+        border-radius: 3px;
+    }
+}
+
+/* ============================================================
+   PRODUCTION FIXES — CLS / LCP / INP / Performance
+   ============================================================ */
+
+/* Prevent layout shift from unloaded fonts by reserving space */
+html {
+    /* Use font-display: swap equivalent via size-adjust */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Prevent CLS from images and media without explicit dimensions */
+img, video, iframe, embed, object {
+    max-width: 100%;
+}
+
+/* Contain paint for off-screen sections to improve LCP */
+.blueprint-grid,
+footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 400px;
+}
+
+/* Prevent overflow-x CLS from long formula text */
+pre, code {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Fix iOS momentum scrolling on sheet/modal overflow */
+.overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Remove focus outline only for mouse users (keep for keyboard) */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+/* Improve INP: reduce paint cost on hover transitions by hinting GPU */
+.hover-lift,
+a,
+button {
+    will-change: auto;
+}
+
+/* Skip to content link — visually hidden but accessible */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Mega menu: prevent overflow clipping issues in NavigationMenuContent */
+[data-radix-navigation-menu-viewport] {
+    overflow: visible !important;
+}
+
+/* Prevent NavigationMenu from clipping dropdown content */
+[data-radix-navigation-menu-list] {
+    overflow: visible;
+}
+
+/* Fix Sheet/Dialog backdrop on iOS Safari */
+[data-radix-dialog-overlay],
+[data-radix-sheet-overlay] {
+    position: fixed !important;
+}
+
+/* ============================================================
+   RESPONSIVE STABILITY FIXES (v9)
+   Cross-browser / cross-device layout corrections
+   ============================================================ */
+
+/* Prevent horizontal scroll on any viewport */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Fix mega-menu dropdown overflowing on narrow tablets */
+[data-radix-navigation-menu-content] {
+    max-width: calc(100vw - 2rem);
+    overflow-x: hidden;
+}
+
+/* Calculator grid: single column on small mobile (<360px) */
+@media (max-width: 359px) {
+    .grid.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    .grid.sm\:grid-cols-2.lg\:grid-cols-3,
+    .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Action button row: wrap and scale on mobile */
+@media (max-width: 640px) {
+    /* Calculator action buttons */
+    .flex.flex-wrap.gap-2 button {
+        font-size: 10px !important;
+        height: 34px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+    /* Prevent unit switcher overflow */
+    .flex.gap-0 input[type="number"] {
+        min-width: 0;
+        width: 100%;
+    }
+    /* Header: hide long text on very small screens */
+    .hidden.md\:flex {
+        display: none !important;
+    }
+    /* Results panel: full width below inputs */
+    .md\:col-span-2 {
+        margin-top: 0;
+    }
+}
+
+/* Tablet portrait (641–1023px): fix calculator grid columns */
+@media (min-width: 641px) and (max-width: 1023px) {
+    /* Calculator two-column grid: ensure it stacks */
+    .grid.md\:grid-cols-5 {
+        grid-template-columns: 1fr !important;
+    }
+    .md\:col-span-3,
+    .md\:col-span-2 {
+        grid-column: span 1 !important;
+    }
+    /* On tablet the inputs panel has right border — remove it when stacked */
+    .md\:border-r {
+        border-right: none !important;
+        border-bottom: 1px solid hsl(var(--border)) !important;
+    }
+}
+
+/* Fix formula pre block overflow on mobile */
+pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: auto;
+}
+
+/* Safari: fix flex gap on older iOS */
+@supports not (gap: 1px) {
+    .flex > * + * { margin-left: 0.5rem; }
+    .grid > * + * { margin-top: 0.5rem; }
+}
+
+/* Fix sticky header on iOS Safari (safe area) */
+header[data-testid="site-header"] {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Footer: prevent overflow on small screens */
+footer { overflow-x: hidden; }
+
+/* Manual Override Panel: full width on mobile */
+[data-testid="manual-override-panel"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Category cards: consistent height on all screen sizes */
+@media (max-width: 767px) {
+    /* Breadcrumb: wrap gracefully */
+    nav[aria-label="Breadcrumb"] ol {
+        flex-wrap: wrap;
+    }
+    /* Hero section heading: scale down */
+    h1.font-display { font-size: clamp(2rem, 8vw, 3.5rem); }
+}
+
+/* Fix I18nSwitcher dropdown z-index on mobile */
+[data-radix-popper-content-wrapper] {
+    z-index: 200 !important;
+}
+
+/* Ensure sheet (mobile menu) renders above all content */
+[data-radix-dialog-overlay] {
+    z-index: 9998 !important;
+}
+[data-radix-dialog-content] {
+    z-index: 9999 !important;
+}
+
+/* ============================================================
+   PRINT STYLESHEET — professional calculator results printout
+   ============================================================ */
+@media print {
+    /* Hide non-content elements */
+    header, footer, nav, [data-testid="action-bar"],
+    .print\\:hidden, button, [role="navigation"],
+    [data-radix-popper-content-wrapper],
+    [data-testid="share-btn"], [data-testid="export-btn"],
+    .sticky, aside { display: none !important; }
+
+    /* Ensure background colors print */
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Full-width content */
+    body, main, .mx-auto { max-width: 100% !important; }
+
+    /* Improve heading contrast for print */
+    h1, h2, h3 { color: #000 !important; }
+
+    /* Result box: add border for print visibility */
+    [data-testid="primary-result"] {
+        border: 2px solid #000 !important;
+        page-break-inside: avoid;
+    }
+
+    /* Calculator breakdown table */
+    [data-testid="breakdown-table"] { page-break-inside: avoid; }
+
+    /* Page breaks before major sections */
+    section { page-break-before: auto; }
+
+    /* Print URL in footer */
+    @page {
+        margin: 1cm;
+        @bottom-center { content: "CalcStructCost.com — " url(); }
+    }
+}
+
+/* ============================================================
+   NUMBER INPUT SPINNERS — removed globally for cleaner UI
+   Tailwind utilities on individual inputs handle this per-element,
+   but this ensures no stray spinners appear anywhere.
+   ============================================================ */
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+/* ============================================================
+   UX POLISH — Focus, motion, interaction refinements
+   ============================================================ */
+
+/* Smooth focus ring transition */
+*:focus-visible {
+    transition: outline-offset 0.1s ease;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .result-flash {
+        animation: none !important;
+    }
+}
+
+/* Touch target minimum size — WCAG 2.5.5 AA */
+button,
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+a[href],
+select {
+    min-height: 44px;
+    min-width: 44px;
+}
+/* Override for inline text links and icon-only small elements */
+a[href].inline-link,
+a[href].text-sm,
+a[href].text-xs,
+a[href].font-mono {
+    min-height: auto;
+    min-width: auto;
+}
+
+/* Better cursor for interactive elements */
+[role="button"],
+label[for],
+label[htmlFor],
+summary {
+    cursor: pointer;
+}
+
+/* Smooth scrolling (respects prefers-reduced-motion via above) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent FOUC on theme change */
+html:not([data-theme-loaded]) * {
+    transition: none !important;
+}
+
+/* Better table rendering on mobile */
+table {
+    border-collapse: collapse;
+}
+
+/* Form field error state */
+.field-error input,
+.field-error select,
+.field-error textarea {
+    border-color: hsl(var(--destructive)) !important;
+    box-shadow: 0 0 0 3px hsl(var(--destructive) / 0.2);
+}
+
+/* Loading skeleton pulse */
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+.skeleton {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    background-color: hsl(var(--muted));
+    border-radius: var(--radius);
+}
+
+/* ============================================================
+   TABLET IMPROVEMENTS (768px–1023px)
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Calculator action buttons: 2-column grid on tablet */
+    .flex.flex-wrap.gap-2 {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    /* Category cards grid: 2 columns on tablet */
+    .grid.sm\:grid-cols-2.lg\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* Prevent font overflow on calculator result */
+    [data-testid="primary-result"] .text-3xl {
+        font-size: clamp(1.25rem, 4vw, 1.875rem);
+    }
+}
+
+/* ============================================================
+   SMALL MOBILE IMPROVEMENTS (<480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Stack calculator result + breakdown on small phones */
+    [data-testid="primary-result"] .\text-3xl,
+    [data-testid="primary-result"] .\sm\:text-4xl {
+        font-size: 1.5rem !important;
+    }
+    /* Reduce heading scale on smallest phones */
+    .font-display.text-4xl { font-size: 1.75rem; }
+    .font-display.text-5xl { font-size: 2rem; }
+    /* Invoice generator — stack form fields */
+    .grid.grid-cols-3.sm\:grid-cols-6 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ============================================================
+   ADDITIONAL RENDERING PERFORMANCE (perf audit pass)
+   ============================================================ */
+
+/* Defer rendering of below-fold calc sections */
+[data-section="examples"],
+[data-section="faq"],
+[data-section="formula"],
+[data-section="related"] {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+}
+
+/* Contain layout in chart area to prevent reflow cascade */
+[data-testid^="chart-"] {
+    contain: layout style paint;
+}
+
+/* Fast text rendering on large result values */
+[data-testid="primary-result"] {
+    font-variant-numeric: tabular-nums;
+    -webkit-font-feature-settings: "tnum";
+    font-feature-settings: "tnum";
+}
+
+/* GPU layer for flash animation to avoid main-thread paint */
+.result-flash {
+    isolation: isolate;
+}

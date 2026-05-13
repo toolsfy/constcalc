@@ -1,0 +1,19 @@
+# CalcStructCost.com — Netlify / Cloudflare edge redirects
+# Format: <source>  <destination>  <status>
+# Rules are processed top-to-bottom. SPA fallback (/*) MUST be last.
+
+# ── Slug renames — HTTP 301 permanent ───────────────────────────────────────
+/calculator/legal-documents-professional-fees    /tool/legal-documents                     301
+/calculator/house-construction-cost-calculator   /category/construction                    301
+/calculator/building-cost-estimator-pro          /category/construction                    301
+/calculator/roofing-calculator                   /calculator/roofing-material-calculator   301
+/calculator/invoice-generator                    /tool/invoice-generator                   301
+/calculator/daily-material-inventory             /tool/material-inventory                  301
+/calculator/material-recorder-reminder           /tool/material-reminders                  301
+/calculator/paint-job-cost-estimator             /calculator/paint-cost-calculator         301
+
+# ── Canonical duplicates ─────────────────────────────────────────────────────
+/cookies                                         /cookie-policy                            301
+
+# ── SPA fallback — MUST be last ──────────────────────────────────────────────
+/*                                               /index.html                               200

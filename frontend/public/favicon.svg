@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#0f172a"/>
+  <path d="M10 46 L32 14 L54 46 Z" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <rect x="20" y="34" width="24" height="12" stroke="#f59e0b" stroke-width="2" fill="none"/>
+  <line x1="10" y1="46" x2="54" y2="46" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="40" r="2" fill="#f59e0b"/>
+  <text x="32" y="58" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#f8fafc">CC</text>
+</svg>

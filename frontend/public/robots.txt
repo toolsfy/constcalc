@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Block auto-generated query pages that add no SEO value
+Disallow: /api/
+Disallow: /*?currency=*
+Disallow: /*?lang=*
+
+# Allow Google AdSense verification
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://calcstructcost.com/sitemap.xml

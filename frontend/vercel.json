@@ -1,0 +1,58 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "installCommand": "npm install --legacy-peer-deps",
+  "framework": "create-react-app",
+  "rewrites": [
+    {
+      "source": "/((?!_next|static|api|favicon|robots|sitemap|og-image|.*\\.(?:js|css|svg|png|ico|woff2?|ttf|json|webmanifest)$).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    { "source": "/calculator/legal-documents-professional-fees", "destination": "/tool/legal-documents",              "permanent": true },
+    { "source": "/calculator/house-construction-cost-calculator", "destination": "/category/construction",           "permanent": true },
+    { "source": "/calculator/building-cost-estimator-pro",        "destination": "/category/construction",           "permanent": true },
+    { "source": "/calculator/roofing-calculator",                 "destination": "/calculator/roofing-material-calculator", "permanent": true },
+    { "source": "/calculator/invoice-generator",                  "destination": "/tool/invoice-generator",          "permanent": true },
+    { "source": "/calculator/daily-material-inventory",           "destination": "/tool/material-inventory",         "permanent": true },
+    { "source": "/calculator/material-recorder-reminder",         "destination": "/tool/material-reminders",         "permanent": true },
+    { "source": "/calculator/paint-job-cost-estimator",           "destination": "/calculator/paint-cost-calculator","permanent": true },
+    { "source": "/cookies",                                       "destination": "/cookie-policy",                   "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options",        "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy",        "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy",     "value": "geolocation=(), microphone=(), camera=()" },
+        { "key": "X-XSS-Protection",       "value": "1; mode=block" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://open.er-api.com; frame-ancestors 'none';"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
